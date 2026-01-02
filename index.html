@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mahira! 🎂❤️</title>
+<style>
+body {
+  margin:0;
+  font-family:'Arial',sans-serif;
+  background:#ffe6f0;
+  text-align:center;
+  overflow-x:hidden;
+  overflow-y: hidden;
+}
+
+h1 {
+  color:#ff3399;
+  font-size:38px;
+  margin:10px 0;
+  text-shadow:0 0 10px #ff66aa, 0 0 20px #ff66aa;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {text-shadow: 0 0 5px #ff66aa, 0 0 10px #ff66aa;}
+  to {text-shadow: 0 0 20px #ff3399, 0 0 40px #ff3399;}
+}
+
+#slideshow {
+  width:90%;
+  max-width:350px;
+  margin: 15px auto;
+  border-radius:20px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  overflow:hidden;
+  position:relative;
+}
+
+#slideshow img {
+  width:100%;
+  display:none;
+  border-radius:20px;
+}
+
+#slideshow img.active {
+  display:block;
+  animation:fadein 1.5s;
+}
+
+@keyframes fadein {from{opacity:0;} to{opacity:1;}}
+
+.typing {
+  font-size:28px;
+  color:#ff0066;
+  font-weight:bold;
+  margin:20px 0;
+  height:40px;
+}
+
+button {
+  margin-top:20px;
+  padding:12px 22px;
+  font-size:18px;
+  border-radius:10px;
+  border:none;
+  background:#ff3399;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 5px 10px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+
+button:hover {transform: scale(1.05);}
+
+#countdown {
+  font-size:24px;
+  color:#ff0066;
+  margin-top:15px;
+}
+
+#cakeCanvas {
+  margin-top:20px;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>Happy Birthday Mahira! 🎂❤️</h1>
+
+<div id="slideshow">
+  <img src="mahira1.jpg" class="active">
+  <img src="mahira2.jpg">
+  <img src="mahira3.jpg">
+</div>
+
+<!-- Typing "I LOVE YOU" -->
+<div class="typing" id="typingText"></div>
+
+<!-- ✅ Button directly under typing text -->
+<button onclick="window.location.href='letter.html'">Open My Letter 💌</button>
+
+<canvas id="cakeCanvas" width="300" height="200"></canvas>
+
+<div id="countdown"></div>
+
+<audio id="bgMusic" src="jhol.mp3"></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/fireworks-js@2.x/dist/index.umd.js"></script>
+
+<script>
+// 🎵 Play music on tap
+document.body.addEventListener('click',()=>{document.getElementById('bgMusic').play();},{once:true});
+
+// 🖼 Slideshow
+const slides=document.querySelectorAll("#slideshow img");
+let current=0;
+setInterval(()=>{
+  slides[current].classList.remove("active");
+  current=(current+1)%slides.length;
+  slides[current].classList.add("active");
+},4000);
+
+// ⏳ Countdown
+const birthday=new Date("Jan 18, 2026 00:00:00").getTime();
+const countdownEl=document.getElementById("countdown");
+setInterval(()=>{
+  const now=new Date().getTime();
+  const diff=birthday-now;
+  if(diff<0){countdownEl.innerHTML="🎉 Happy Birthday Mahira! 🎉"; return;}
+  const d=Math.floor(diff/(1000*60*60*24));
+  const h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const m=Math.floor((diff%(1000*60*60))/(1000*60));
+  const s=Math.floor((diff%(1000*60))/1000);
+  countdownEl.innerHTML=`⏳ ${d}d ${h}h ${m}m ${s}s`;
+},1000);
+
+// 💖 Typing effect
+let text="I LOVE YOU ❤️";
+let i=0;
+function typeText(){if(i<text.length){document.getElementById("typingText").innerHTML+=text.charAt(i);i++;setTimeout(typeText,200);}}
+typeText();
+
+// 🎆 Fireworks
+const fireworks=new Fireworks.default(document.body,{
+  autoresize:true,opacity:0.6,acceleration:1.05,friction:0.97,gravity:1.5,particles:60,traceLength:3,traceSpeed:10,explosion:4,intensity:25,flickering:40,lineStyle:"round",hue:{min:0,max:360},delay:{min:30,max:60}
+});
+setTimeout(()=>{fireworks.start();setTimeout(()=>fireworks.stop(),12000);},2000);
+
+// ❤️ Floating hearts
+function createHeart(){const h=document.createElement("div");h.innerText="❤️";h.style.position="fixed";h.style.fontSize=(20+Math.random()*20)+"px";h.style.left=Math.random()*90+"%";h.style.top="90%";h.style.opacity=0.9;h.style.pointerEvents="none";document.body.appendChild(h);let y=90;const rise=setInterval(()=>{y-=2;h.style.top=y+"%";if(y<=20){clearInterval(rise);h.remove();}},50);}
+setInterval(createHeart,700);
+
+// 🍰 Cake cutting animation
+const canvas=document.getElementById("cakeCanvas");
+const ctx=canvas.getContext("2d");
+function drawCake(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#ff3399";ctx.fillRect(100,100,100,50);ctx.fillStyle="#fff";ctx.fillRect(130,100,40,50);}
+drawCake();
+canvas.addEventListener("click",()=>{
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#ff3399";ctx.fillRect(100,100,100,50);
+  ctx.fillStyle="#fff";ctx.fillRect(150,100,10,50);
+  alert("🎉 Cake cut! Happy Birthday Mahira! 🎉");
+});
+
+</script>
+</body>
+</html>

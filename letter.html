@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Letter to Mahira 💗</title>
+<style>
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#ffe6f0;
+  text-align:center;
+  overflow-x:hidden;
+  overflow-y: hidden;
+}
+
+h1 {
+  color:#ff3399;
+  font-size:38px;
+  margin-bottom: 20px;
+  text-shadow:0 0 10px #ff66aa,0 0 20px #ff66aa;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {text-shadow:0 0 5px #ff66aa,0 0 10px #ff66aa;}
+  to {text-shadow:0 0 20px #ff3399,0 0 40px #ff3399;}
+}
+
+p {
+  font-size:20px;
+  color:#333;
+  margin:15px 20px;
+  line-height:1.6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 22px;
+  background: #ff3399;
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 18px;
+  box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+</style>
+</head>
+<body>
+
+<h1>Dear Mahira 💗</h1>
+
+<p>You are the sunshine in my life, the light in my darkest days. Every time I see your smile, my heart feels like dancing. Your eyes are my peace and your laughter is my favorite sound.</p>
+
+<p>I love you more than words can express, and I am so grateful to have you in my life. Every day with you is a blessing and I wish you the happiest birthday ever! 💗</p>
+
+<p>May your day be filled with love, joy, and all the happiness you deserve. I will always cherish you, your smile, your eyes, and every moment we share together. 💗</p>
+
+<p>Happy Birthday, my love! 🎉🎂💗</p>
+
+<a href="index.html">Back to Birthday Page 🎂</a>
+
+<!-- Music -->
+<audio id="bgMusic" src="jhol.mp3" autoplay loop></audio>
+
+<script>
+document.body.addEventListener('click',()=>{
+  document.getElementById('bgMusic').play();
+},{once:true});
+
+// 💗 Floating hearts
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.innerText="💗";
+  heart.style.position="fixed";
+  heart.style.fontSize=(20+Math.random()*20)+"px";
+  heart.style.left=Math.random()*90+"%";
+  heart.style.top="90%";
+  heart.style.opacity=0.9;
+  heart.style.pointerEvents="none";
+  document.body.appendChild(heart);
+  let y=90;
+  const rise=setInterval(()=>{
+    y-=2;
+    heart.style.top=y+"%";
+    if(y<=20){clearInterval(rise);heart.remove();}
+  },50);
+}
+setInterval(createHeart,700);
+
+// 🎊 Confetti
+function createConfetti(){
+  const conf=document.createElement("div");
+  conf.innerText="🎊";
+  conf.style.position="fixed";
+  conf.style.left=Math.random()*90+"%";
+  conf.style.top="0%";
+  conf.style.fontSize=(20+Math.random()*20)+"px";
+  conf.style.opacity=0.8;
+  conf.style.pointerEvents="none";
+  document.body.appendChild(conf);
+  let y=0;
+  const fall=setInterval(()=>{
+    y+=3;
+    conf.style.top=y+"px";
+    if(y>window.innerHeight){clearInterval(fall);conf.remove();}
+  },20);
+}
+setInterval(createConfetti,200);
+
+</script>
+</body>
+</html>
